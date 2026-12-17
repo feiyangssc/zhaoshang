@@ -1,0 +1,481 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影视APP一条龙搭建服务 - 限时特价598元</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #0a0e17;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, #0f1b33 0%, #1a1f3a 100%);
+            padding: 30px 0;
+            border-bottom: 3px solid #ff4757;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            color: #a0a7c2;
+            margin-bottom: 20px;
+        }
+        
+        /* 价格区域 */
+        .price-section {
+            background: linear-gradient(135deg, #1a2b4e 0%, #2a3b5e 100%);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .price {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #ffdd59;
+            text-shadow: 0 0 10px rgba(255, 221, 89, 0.3);
+        }
+        
+        .original-price {
+            font-size: 1.8rem;
+            text-decoration: line-through;
+            color: #a0a7c2;
+            margin-left: 15px;
+        }
+        
+        .discount-badge {
+            display: inline-block;
+            background: #ff4757;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        /* 服务项目 */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .service-card {
+            background: #1a2238;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #3498db;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+        
+        .service-card h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #ff7e5f;
+            margin-bottom: 15px;
+        }
+        
+        /* 包含内容 */
+        .features {
+            background: #141b2d;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ff7e5f;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .feature-item i {
+            color: #2ecc71;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        /* 盈利模式 */
+        .profit-models {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .profit-card {
+            flex: 1;
+            min-width: 300px;
+            background: #1a2238;
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .profit-card h3 {
+            color: #9b59b6;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #9b59b6;
+            padding-bottom: 10px;
+        }
+        
+        /* 按钮样式 */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: white;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 8px;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4);
+            margin: 20px 0;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 126, 95, 0.6);
+        }
+        
+        /* 底部样式 */
+        footer {
+            background: #0c111f;
+            padding: 40px 0;
+            margin-top: 50px;
+            text-align: center;
+            border-top: 1px solid #1a2238;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-item i {
+            color: #3498db;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .disclaimer {
+            font-size: 0.9rem;
+            color: #7a7f8c;
+            margin-top: 30px;
+            line-height: 1.5;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .price {
+                font-size: 3rem;
+            }
+            
+            .services, .profit-models {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">影视APP一条龙搭建服务</h1>
+            <p class="tagline">从服务器安装到APP生成，全套解决方案，即刻拥有您的专属影视平台</p>
+            
+            <div class="price-section">
+                <h2>限时特价</h2>
+                <div>
+                    <span class="price">598元</span>
+                    <span class="original-price">原价1888元</span>
+                </div>
+                <div class="discount-badge">立省1290元</div>
+                <p style="margin-top: 15px; font-size: 1.1rem;">后期无任何其他费用，一次付费，永久使用</p>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="services">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>多端全覆盖</h3>
+                <p>原生安卓APP + 苹果APP + 电视端 + 网页版，全平台覆盖，满足用户各种使用场景。</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3>一站式服务</h3>
+                <p>从服务器环境配置、系统安装、APP打包到上线指导，全程技术支持，无需任何技术基础。</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3>免费赠送</h3>
+                <p>免费赠送自动采集插件 + 去插播广告解析接口，让您的APP内容丰富且观影体验更佳。</p>
+            </div>
+        </section>
+        
+        <section class="features">
+            <h2>服务包含内容</h2>
+            <div class="feature-grid">
+                <div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>服务器环境搭建与配置</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>影视系统安装与调试</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>原生安卓APP打包生成</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>苹果iOS APP打包生成</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>电视端APK打包生成</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>自适应网页版</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>自动采集插件配置</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>去广告解析接口配置</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>后台管理系统配置</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>VIP会员系统配置</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>支付接口对接指导</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>7×24小时技术支持</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div style="text-align: center;">
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-shopping-cart"></i> 立即订购 仅需598元
+            </a>
+        </div>
+        
+        <section>
+            <h2 style="text-align: center; margin: 40px 0 25px; color: #ff7e5f;">影视APP盈利模式</h2>
+            <div class="profit-models">
+                <div class="profit-card">
+                    <h3>自建APP盈利方式</h3>
+                     <p><strong>免费站引流模式：</strong></p>
+                     <li>通过免费影视内容吸引用户，在APP内投放广告盈利，支持多种广告形式（开屏广告、插屏广告、视频广告等）。同时也可以引流到微信公众号，写影评黏住定向用户群体，通过微信公众号流量主或者带货、打赏来盈利。</li>
+                     <p>
+                         <strong>其他行业引流模式：</strong></p>
+                     <li>可以结合其他行业，比如购物赠送全网VIP会员一年，提升产品附加价值，促进成交和好评，增加顾客回购机率。</li>
+                     <p>
+                         <strong>VIP会员收费模式：</strong></p>
+                      <li>设置VIP会员专享内容，用户付费开通会员，享受无广告、高清画质、独家资源等特权。</li>
+                
+                   <!--  <p><strong>混合盈利模式：</strong></p>
+                      <li>免费内容+广告 + 部分VIP专享内容，最大化收益。</li>-->
+                </div>
+                
+                <div class="profit-card">
+                    <h3>神马影视加盟计划</h3>
+                    <p>不想自己建站？加入我们的神马影视收费加盟计划！</p>
+                    <p>您只需拥有销售渠道，即可推广我们的影视VIP会员，获得高额佣金分成。</p>
+                    <p><strong>优势：</strong></p>
+                    <ul style="padding-left: 20px; margin-top: 10px;">
+                        <li>无需技术，无需维护</li>
+                        <li>稳定资源，持续更新</li>
+                        <li>高比例佣金分成</li>
+                        <li>专业客服支持</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <div style="text-align: center; margin: 50px 0;">
+            <h3 style="color: #ffdd59; margin-bottom: 20px;">常见问题解答</h3>
+            <div style="max-width: 800px; margin: 0 auto; text-align: left; background: #1a2238; padding: 25px; border-radius: 12px;">
+                <p><strong>Q: 我需要自己准备服务器吗？</strong></p>
+                <p>A: 是的，您需要自备服务器（推荐配置：2核4G 5M带宽以上），我们可以协助您进行服务器环境搭建和系统安装。</p>
+                
+                <p style="margin-top: 15px;"><strong>Q: 苹果APP能上架App Store吗？</strong></p>
+                <p>A: 由于苹果审核政策，影视类APP通常无法上架App Store，但我们可以为您打包企业签或超级签版本，供用户安装使用。</p>
+                
+                <p style="margin-top: 15px;"><strong>Q: 资源是自动更新的吗？</strong></p>
+                <p>A: 是的，我们免费赠送自动采集资源，系统会自动更新最新影视内容，无需手动操作。</p>
+                
+                <p style="margin-top: 15px;"><strong>Q: 后期有年费或其他费用吗？</strong></p>
+                <p>A: 一次付费598元，永久使用，无年费或其他隐藏费用。仅需支付服务器域名续费成本。</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="#contact" class="cta-button">
+                <i class="fas fa-headset"></i> 立即咨询 获取详细方案
+            </a>
+        </div>
+    </main>
+    
+    <footer id="contact">
+        <div class="container">
+            <h3 style="color: #ff7e5f; margin-bottom: 20px;">立即联系我们，开启您的影视创业之路</h3>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fab fa-qq"></i>
+                    <span>咨询QQ: 3209421895</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-weixin"></i>
+                    <span>微信: feiyangssc</span>
+                </div>
+               <!-- <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>电话: 138-0013-8000</span>
+                </div>-->
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>邮箱: 3209421895@qq.com</span>
+                </div>
+            </div>
+            
+            <p style="margin-top: 30px; color: #a0a7c2;">服务时间：周一至周日 9:00-21:30</p>
+            
+            <div class="disclaimer">
+                <p>免责声明：本服务仅为技术搭建服务，不提供任何影视内容。用户需对自身APP内容负责，遵守当地法律法规。我们反对任何盗版和侵权行为，请用户合法合规运营。</p>
+                <p style="margin-top: 10px;">本页面价格及活动最终解释权归本公司所有。</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 简单交互效果
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为CTA按钮添加点击效果
+            const ctaButtons = document.querySelectorAll('.cta-button');
+            ctaButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('感谢您的兴趣！请通过页面底部的联系方式与我们取得联系，获取详细服务方案。');
+                });
+            });
+            
+            // 价格闪烁效果
+            const priceElement = document.querySelector('.price');
+            setInterval(() => {
+                priceElement.style.textShadow = priceElement.style.textShadow === '0 0 15px rgba(255, 221, 89, 0.7)' 
+                    ? '0 0 10px rgba(255, 221, 89, 0.3)' 
+                    : '0 0 15px rgba(255, 221, 89, 0.7)';
+            }, 1000);
+            
+        });
+    </script>
+</body>
+</html>
